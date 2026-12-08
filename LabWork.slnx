@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BiblioCitation.Data/BiblioCitation.Data.csproj" />
+  <Project Path="LabWork/LabWork.csproj" />
+</Solution>
