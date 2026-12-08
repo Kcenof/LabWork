@@ -147,9 +147,14 @@ namespace BiblioCitation.Data.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("PublicationId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Citations");
                 });
@@ -191,6 +196,39 @@ namespace BiblioCitation.Data.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Publications");
+                });
+
+            modelBuilder.Entity("BiblioCitation.Data.Models.Tag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Tags");
+                });
+
+            modelBuilder.Entity("BibliographyCollectionPublication", b =>
+                {
+                    b.Property<int>("BibliographyCollectionsId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PublicationsId")
+                        .HasColumnType("int");
+
+                    b.HasKey("BibliographyCollectionsId", "PublicationsId");
+
+                    b.HasIndex("PublicationsId");
+
+                    b.ToTable("PublicationBibliographyCollections", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -330,11 +368,27 @@ namespace BiblioCitation.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("PublicationTag", b =>
+                {
+                    b.Property<int>("PublicationsId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TagsId")
+                        .HasColumnType("int");
+
+                    b.HasKey("PublicationsId", "TagsId");
+
+                    b.HasIndex("TagsId");
+
+                    b.ToTable("PublicationTags", (string)null);
+                });
+
             modelBuilder.Entity("BiblioCitation.Data.Models.BibliographyCollection", b =>
                 {
                     b.HasOne("BiblioCitation.Data.ApplicationUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId");
+                        .WithMany("BibliographyCollections")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("User");
                 });
@@ -347,16 +401,39 @@ namespace BiblioCitation.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("BiblioCitation.Data.ApplicationUser", "User")
+                        .WithMany("Citations")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.Navigation("Publication");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("BiblioCitation.Data.Models.Publication", b =>
                 {
                     b.HasOne("BiblioCitation.Data.ApplicationUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId");
+                        .WithMany("Publications")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("BibliographyCollectionPublication", b =>
+                {
+                    b.HasOne("BiblioCitation.Data.Models.BibliographyCollection", null)
+                        .WithMany()
+                        .HasForeignKey("BibliographyCollectionsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BiblioCitation.Data.Models.Publication", null)
+                        .WithMany()
+                        .HasForeignKey("PublicationsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -408,6 +485,30 @@ namespace BiblioCitation.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("PublicationTag", b =>
+                {
+                    b.HasOne("BiblioCitation.Data.Models.Publication", null)
+                        .WithMany()
+                        .HasForeignKey("PublicationsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BiblioCitation.Data.Models.Tag", null)
+                        .WithMany()
+                        .HasForeignKey("TagsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("BiblioCitation.Data.ApplicationUser", b =>
+                {
+                    b.Navigation("BibliographyCollections");
+
+                    b.Navigation("Citations");
+
+                    b.Navigation("Publications");
                 });
 
             modelBuilder.Entity("BiblioCitation.Data.Models.Publication", b =>

@@ -14,6 +14,7 @@ public class BibliographyCollection
     public string? Description { get; set; }
 
     public string? UserId { get; set; }
-
     public ApplicationUser? User { get; set; }
+
+    public ICollection<Publication> Publications { get; set; } = new List<Publication>();
 }

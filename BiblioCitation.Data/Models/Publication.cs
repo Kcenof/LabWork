@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Azure;
+using System.ComponentModel.DataAnnotations;
 
 namespace BiblioCitation.Data.Models;
 
@@ -23,8 +24,9 @@ public class Publication
     public string? Doi { get; set; }
 
     public string? UserId { get; set; }
-
     public ApplicationUser? User { get; set; }
 
     public ICollection<Citation> Citations { get; set; } = new List<Citation>();
+    public ICollection<BibliographyCollection> BibliographyCollections { get; set; } = new List<BibliographyCollection>();
+    public ICollection<Tag> Tags { get; set; } = new List<Tag>();
 }
