@@ -1,0 +1,10 @@
+{
+  "AppConfig": {
+    "ApplicationName": "BiblioCitation Shared",
+    "Version": "1.0.0",
+    "Author": "Скаб Сергій (МІТ-41)",
+    "SupportEmail": "support@bibliocitation.edu.ua",
+    "DefaultCitationStyle": "APA 7th",
+    "ApiKey": "SHARED-DEFAULT-API-KEY"
+  }
+}

@@ -1,4 +1,8 @@
-﻿<!DOCTYPE html>
+﻿@using LabWork.Configuration
+@{
+    var appConfig = ViewData["AppConfig"] as AppConfigOptions;
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -39,7 +43,20 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - LabWork - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            @if (appConfig != null)
+            {
+                <span>
+                    © 2026 - <strong>@appConfig.ApplicationName</strong> (v@appConfig.Version)
+                    | Стиль цитування: @appConfig.DefaultCitationStyle
+                    | Автор: @appConfig.Author
+                    | Контакт: @appConfig.SupportEmail
+                </span>
+            }
+            else
+            {
+                <span>© 2026 - LabWork</span>
+            }
+            - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
