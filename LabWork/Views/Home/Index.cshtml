@@ -30,8 +30,10 @@
         <p class="mb-1"><strong>@Localizer["CurrentDateLabel"]</strong> @DateTime.Now.ToLongDateString()</p>
         <p class="mb-1"><strong>@Localizer["SampleNumberLabel"]</strong> @((12345.67m).ToString("N2"))</p>
         <p class="mb-0"><strong>@Localizer["SampleAmountLabel"]</strong> @((10000m).ToString("C"))</p>
+
     </div>
 </div>
+<a asp-controller="Home" asp-action="CreatePublication" class="btn btn-primary">Створити публікацію</a>
 
 @if (Model == null || !Model.Any())
 {

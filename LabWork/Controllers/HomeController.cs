@@ -6,6 +6,8 @@ using LabWork.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
+using System.Security.Claims;
+using LabWork.ViewModels;
 
 namespace LabWork.Controllers;
 
@@ -27,6 +29,7 @@ public class HomeController : Controller
         _authorizationService = authorizationService;
         _localizer = localizer;
     }
+
 
     [AllowAnonymous]
     public async Task<IActionResult> Index()
@@ -85,6 +88,35 @@ public class HomeController : Controller
 
         ViewData["AppConfig"] = _appConfig;
         return View(publication);
+    }
+    [HttpGet]
+    public IActionResult CreatePublication()
+    {
+        ViewData["AppConfig"] = _appConfig;
+        return View(new PublicationCreateViewModel { Year = DateTime.UtcNow.Year, PagesCount = 100 });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreatePublication(PublicationCreateViewModel model)
+    {
+        ViewData["AppConfig"] = _appConfig;
+
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var publication = new Publication
+        {
+            Title = model.Title.Trim(),
+            UserId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+        };
+
+        await _biblioRepository.AddAsync(publication);
+        await _biblioRepository.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Index));
     }
 
     [HttpPost]

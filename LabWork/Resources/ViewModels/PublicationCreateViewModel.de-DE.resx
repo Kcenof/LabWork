@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TitleRequired" xml:space="preserve">
+    <value>Der Titel der Publikation ist erforderlich.</value>
+  </data>
+  <data name="TitleLength" xml:space="preserve">
+    <value>Der Titel der Publikation muss zwischen {2} und {1} Zeichen lang sein.</value>
+  </data>
+  <data name="TitleNotUnique" xml:space="preserve">
+    <value>Eine Publikation mit diesem Titel existiert bereits.</value>
+  </data>
+  <data name="YearRequired" xml:space="preserve">
+    <value>Das Erscheinungsjahr ist erforderlich.</value>
+  </data>
+  <data name="YearRange" xml:space="preserve">
+    <value>Das Erscheinungsjahr muss zwischen {1} und {2} liegen.</value>
+  </data>
+  <data name="PagesRequired" xml:space="preserve">
+    <value>Die Seitenanzahl ist erforderlich.</value>
+  </data>
+  <data name="PagesRange" xml:space="preserve">
+    <value>Die Seitenanzahl muss zwischen {1} und {2} liegen.</value>
+  </data>
+  <data name="PagesInvalidForYear" xml:space="preserve">
+    <value>Bei Publikationen vor 1900 darf die Seitenanzahl 800 nicht überschreiten.</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>Die E-Mail-Adresse des Autors ist erforderlich.</value>
+  </data>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>Bitte geben Sie eine gültige E-Mail-Adresse ein.</value>
+  </data>
+  <data name="EmailAlreadyUsed" xml:space="preserve">
+    <value>Diese E-Mail-Adresse ist im System bereits reserviert.</value>
+  </data>
+  <data name="ConfirmEmailRequired" xml:space="preserve">
+    <value>Die Bestätigung der E-Mail-Adresse ist erforderlich.</value>
+  </data>
+  <data name="EmailsDoNotMatch" xml:space="preserve">
+    <value>Die E-Mail-Adressen stimmen nicht überein.</value>
+  </data>
+  <data name="PublicationTitle" xml:space="preserve">
+    <value>Titel der Publikation</value>
+  </data>
+  <data name="PublicationYear" xml:space="preserve">
+    <value>Erscheinungsjahr</value>
+  </data>
+  <data name="PagesCount" xml:space="preserve">
+    <value>Seitenanzahl</value>
+  </data>
+  <data name="AuthorEmail" xml:space="preserve">
+    <value>E-Mail des Autors</value>
+  </data>
+  <data name="ConfirmAuthorEmail" xml:space="preserve">
+    <value>E-Mail des Autors bestätigen</value>
+  </data>
+</root>

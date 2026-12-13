@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TitleRequired" xml:space="preserve">
+    <value>Назва публікації є обов'язковою.</value>
+  </data>
+  <data name="TitleLength" xml:space="preserve">
+    <value>Назва публікації повинна містити від {2} до {1} символів.</value>
+  </data>
+  <data name="TitleNotUnique" xml:space="preserve">
+    <value>Публікація з такою назвою вже існує.</value>
+  </data>
+  <data name="YearRequired" xml:space="preserve">
+    <value>Рік публікації є обов'язковим.</value>
+  </data>
+  <data name="YearRange" xml:space="preserve">
+    <value>Рік публікації має бути в межах від {1} до {2}.</value>
+  </data>
+  <data name="PagesRequired" xml:space="preserve">
+    <value>Кількість сторінок є обов'язковою.</value>
+  </data>
+  <data name="PagesRange" xml:space="preserve">
+    <value>Кількість сторінок має бути від {1} до {2}.</value>
+  </data>
+  <data name="PagesInvalidForYear" xml:space="preserve">
+    <value>Для видань до 1900 року кількість сторінок не може перевищувати 800.</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>Email автора є обов'язковим.</value>
+  </data>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>Введіть коректну адресу електронної пошти.</value>
+  </data>
+  <data name="EmailAlreadyUsed" xml:space="preserve">
+    <value>Цей email уже зарезервовано в системі.</value>
+  </data>
+  <data name="ConfirmEmailRequired" xml:space="preserve">
+    <value>Підтвердження email є обов'язковим.</value>
+  </data>
+  <data name="EmailsDoNotMatch" xml:space="preserve">
+    <value>Адреси електронної пошти не збігаються.</value>
+  </data>
+  <data name="PublicationTitle" xml:space="preserve">
+    <value>Назва публікації</value>
+  </data>
+  <data name="PublicationYear" xml:space="preserve">
+    <value>Рік публікації</value>
+  </data>
+  <data name="PagesCount" xml:space="preserve">
+    <value>Кількість сторінок</value>
+  </data>
+  <data name="AuthorEmail" xml:space="preserve">
+    <value>Email автора</value>
+  </data>
+  <data name="ConfirmAuthorEmail" xml:space="preserve">
+    <value>Підтвердження email автора</value>
+  </data>
+</root>
