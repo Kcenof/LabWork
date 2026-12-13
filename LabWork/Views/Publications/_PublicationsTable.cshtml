@@ -1,0 +1,36 @@
+﻿@using BiblioCitation.Data.Models
+@model IEnumerable<Publication>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">Публікацій не знайдено.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.First().Id)</th>
+                <th>@Html.DisplayNameFor(m => m.First().Title)</th>
+                <th>@Html.DisplayNameFor(m => m.First().UserId)</th>
+                <th class="text-end">Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                    <td>@Html.DisplayFor(modelItem => item.UserId)</td>
+                    <td class="text-end">
+                        <a href="@Url.Action("Details", "Publications", new { id = item.Id })"
+                           class="btn btn-sm btn-outline-secondary">
+                            Деталі
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

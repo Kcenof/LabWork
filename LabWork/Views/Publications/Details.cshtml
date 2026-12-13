@@ -1,0 +1,38 @@
+﻿@using BiblioCitation.Data.Models
+@model Publication
+
+@{
+    ViewData["Title"] = $"Деталі публікації #{Model.Id}";
+}
+
+<h2>Деталі публікації</h2>
+<hr />
+
+<div class="card mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Id)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(m => m.Id)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Title)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(m => m.Title)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.UserId)</dt>
+            <dd class="col-sm-9">
+                @if (string.IsNullOrWhiteSpace(Model.UserId))
+                {
+                    <span class="text-muted">Не вказано</span>
+                }
+                else
+                {
+                    <code>@Html.DisplayFor(m => m.UserId)</code>
+                }
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a href="@Url.Action("Index", "Publications")" class="btn btn-outline-secondary">Назад до списку</a>
+    <a asp-controller="Home" asp-action="EditPublication" asp-route-id="@Model.Id" class="btn btn-outline-primary">Редагувати</a>
+</div>

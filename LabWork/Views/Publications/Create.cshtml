@@ -1,0 +1,58 @@
+﻿@using LabWork.ViewModels
+@model PublicationCreateViewModel
+
+@{
+    ViewData["Title"] = "Нова публікація";
+}
+
+<h2>Нова публікація</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-controller="Publications" asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Year" class="form-label"></label>
+                <input asp-for="Year" class="form-control" />
+                <span asp-validation-for="Year" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PagesCount" class="form-label"></label>
+                <input asp-for="PagesCount" class="form-control" />
+                <span asp-validation-for="PagesCount" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AuthorEmail" class="form-label"></label>
+                <input asp-for="AuthorEmail" class="form-control" />
+                <span asp-validation-for="AuthorEmail" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmAuthorEmail" class="form-label"></label>
+                <input asp-for="ConfirmAuthorEmail" class="form-control" />
+                <span asp-validation-for="ConfirmAuthorEmail" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Створити</button>
+                <a href="@Url.Action("Index", "Publications")" class="btn btn-outline-secondary">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
