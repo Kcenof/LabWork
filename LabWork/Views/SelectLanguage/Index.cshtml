@@ -1,0 +1,29 @@
+﻿@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<CultureInfo>
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["lblChangeLanguage"].Value;
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<h2>@Localizer["lblChangeLanguage"]</h2>
+
+<div class="row mt-3">
+    @foreach (var culture in Model)
+    {
+        <div class="col-md-4 mb-2">
+            <form asp-controller="SelectLanguage"
+                  asp-action="SetLanguage"
+                  method="post"
+                  asp-route-cultureName="@culture.Name"
+                  asp-route-returnUrl="@returnUrl">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-outline-primary w-100 text-start">
+                    <strong>@culture.NativeName</strong> <small class="text-muted">(@culture.Name)</small>
+                </button>
+            </form>
+        </div>
+    }
+</div>

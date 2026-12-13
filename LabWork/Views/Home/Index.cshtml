@@ -1,11 +1,70 @@
 ﻿@using BiblioCitation.Data.Models
+@using LabWork.Configuration
+@using Microsoft.AspNetCore.Mvc.Localization
 @model IEnumerable<Publication>
+@inject IViewLocalizer Localizer
 
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = Localizer["PageTitle"].Value;
+    var appConfig = ViewData["AppConfig"] as AppConfigOptions;
+    var localizedWelcome = ViewData["LocalizedWelcome"] as string;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Система управління бібліографією та цитуванням</h1>
-    <p>Кількість публікацій у репозиторії: <strong>@Model.Count()</strong></p>
+<div class="mb-4">
+    <h1 class="display-6">@(appConfig?.ApplicationName ?? "BiblioCitation — Публікації")</h1>
+    <p class="text-muted">Перелік публікацій та перевірка політик доступу.</p>
+
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        <a asp-controller="Home" asp-action="Archive" class="btn btn-outline-secondary">Архів матеріалів</a>
+        <a asp-controller="Home" asp-action="Premium" class="btn btn-outline-warning">Преміум</a>
+        <a asp-controller="Home" asp-action="Forum" class="btn btn-outline-info">Форум</a>
+    </div>
 </div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        @if (!string.IsNullOrWhiteSpace(localizedWelcome))
+        {
+            <p class="lead mb-2">@localizedWelcome</p>
+        }
+        <p class="mb-1"><strong>@Localizer["CurrentDateLabel"]</strong> @DateTime.Now.ToLongDateString()</p>
+        <p class="mb-1"><strong>@Localizer["SampleNumberLabel"]</strong> @((12345.67m).ToString("N2"))</p>
+        <p class="mb-0"><strong>@Localizer["SampleAmountLabel"]</strong> @((10000m).ToString("C"))</p>
+    </div>
+</div>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">Публікацій поки немає.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Назва</th>
+                <th>Автор (UserId)</th>
+                <th class="text-end">Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Title</td>
+                    <td><code>@(item.UserId ?? "не вказано")</code></td>
+                    <td class="text-end">
+                        <a asp-controller="Home"
+                           asp-action="EditPublication"
+                           asp-route-id="@item.Id"
+                           class="btn btn-sm btn-outline-primary">
+                            Редагувати
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
