@@ -116,4 +116,103 @@ public class PublicationsController : Controller
     {
         return Content("PublicationsController працює (ContentResult).", "text/plain; charset=utf-8");
     }
+    // GET /Publications/Edit/5
+    [HttpGet]
+    public async Task<IActionResult> Edit(int? id)
+    {
+        if (!id.HasValue)
+        {
+            return BadRequest("Не передано ідентифікатор публікації.");
+        }
+
+        var publication = await _biblioRepository.GetByIdAsync(id.Value);
+        if (publication == null)
+        {
+            return NotFound();
+        }
+
+        ViewData["AppConfig"] = _appConfig;
+        return View(publication);
+    }
+
+    // POST /Publications/Edit/5 — оновлення з перевіркою ModelState та бізнес-правила унікальності
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, Publication model)
+    {
+        if (id != model.Id)
+        {
+            return BadRequest();
+        }
+
+        ViewData["AppConfig"] = _appConfig;
+
+        var existing = await _biblioRepository.GetByIdAsync(id);
+        if (existing == null)
+        {
+            return NotFound();
+        }
+
+        if (!string.IsNullOrWhiteSpace(model.Title))
+        {
+            var all = await _biblioRepository.GetAllAsync();
+            var duplicate = all.Any(p =>
+                p.Id != id &&
+                string.Equals(p.Title.Trim(), model.Title.Trim(), StringComparison.OrdinalIgnoreCase));
+
+            if (duplicate)
+            {
+                ModelState.AddModelError(nameof(model.Title), "Публікація з такою назвою вже існує.");
+            }
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        // Внутри POST Edit:
+        existing.Title = model.Title.Trim();
+        _biblioRepository.Update(existing);
+        await _biblioRepository.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    // GET /Publications/Delete/5 — форма підтвердження видалення
+    [HttpGet]
+    public async Task<IActionResult> Delete(int? id)
+    {
+        if (!id.HasValue)
+        {
+            return BadRequest();
+        }
+
+        var publication = await _biblioRepository.GetByIdAsync(id.Value);
+        if (publication == null)
+        {
+            return NotFound();
+        }
+
+        ViewData["AppConfig"] = _appConfig;
+        return View(publication);
+    }
+
+    // POST /Publications/Delete/5 — видалення запису
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var publication = await _biblioRepository.GetByIdAsync(id);
+        if (publication == null)
+        {
+            return NotFound();
+        }
+
+        // Внутри POST DeleteConfirmed:
+        _biblioRepository.Delete(publication);
+        await _biblioRepository.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Index));
+    }
 }

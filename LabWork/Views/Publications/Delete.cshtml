@@ -1,0 +1,19 @@
+﻿@using BiblioCitation.Data.Models
+@model Publication
+
+@{
+    ViewData["Title"] = $"Видалення публікації #{Model.Id}";
+}
+
+<h2>Видалення публікації</h2>
+<div class="alert alert-warning">
+    Ви дійсно хочете видалити публікацію <strong>@Html.DisplayFor(m => m.Title)</strong> (ID: @Model.Id)?
+</div>
+
+<form asp-controller="Publications" asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Підтвердити видалення</button>
+        <a href="@Url.Action("Index", "Publications")" class="btn btn-outline-secondary">Скасувати</a>
+    </div>
+</form>
