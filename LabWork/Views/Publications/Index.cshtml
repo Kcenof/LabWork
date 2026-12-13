@@ -1,0 +1,50 @@
+﻿@using BiblioCitation.Data.Models
+@model IEnumerable<Publication>
+
+@{
+    ViewData["Title"] = "Публікації (PublicationsController)";
+    var search = ViewData["SearchQuery"] as string;
+}
+
+<h2>Публікації</h2>
+
+<form asp-controller="Publications" asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="search" value="@search" class="form-control" placeholder="Пошук за назвою..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Знайти</button>
+        <a asp-controller="Publications" asp-action="Create" class="btn btn-success">Створити</a>
+    </div>
+</form>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">Публікацій не знайдено.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Назва</th>
+                <th>Автор (UserId)</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Title</td>
+                    <td>@item.UserId</td>
+                    <td>
+                        <a asp-controller="Publications" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Деталі</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
